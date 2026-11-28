@@ -36,7 +36,7 @@ namespace GroveGames.Notifications.Unity
 
         private void HandleStateChanged(ApplicationStateChangedEvent change)
         {
-            if (change.Current == ApplicationState.Background)
+            if (change.Previous == ApplicationState.Active)
             {
                 if (_notification.TryGetRequest(out var request))
                 {
@@ -46,7 +46,7 @@ namespace GroveGames.Notifications.Unity
                 return;
             }
 
-            if (change.Previous == ApplicationState.Background)
+            if (change.Current == ApplicationState.Active)
             {
                 _scheduler.Cancel(_notification.Id);
             }

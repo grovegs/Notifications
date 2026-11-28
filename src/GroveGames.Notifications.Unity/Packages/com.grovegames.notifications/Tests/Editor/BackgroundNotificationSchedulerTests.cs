@@ -77,12 +77,24 @@ namespace GroveGames.Notifications.Unity.Editor.Tests
         }
 
         [Test]
-        public void StateChanged_BackFromBackgroundToInactive_Cancels()
+        public void StateChanged_BackFromBackgroundToInactive_KeepsTheRequest()
         {
             _backgroundScheduler.Initialize();
             _application.SetState(ApplicationState.Background);
 
             _application.SetState(ApplicationState.Inactive);
+
+            Assert.That(_scheduler.Scheduled.ContainsKey(Id), Is.True);
+        }
+
+        [Test]
+        public void StateChanged_BackToActiveThroughInactive_Cancels()
+        {
+            _backgroundScheduler.Initialize();
+            _application.SetState(ApplicationState.Background);
+            _application.SetState(ApplicationState.Inactive);
+
+            _application.SetState(ApplicationState.Active);
 
             Assert.That(_scheduler.Scheduled, Is.Empty);
         }
@@ -110,11 +122,23 @@ namespace GroveGames.Notifications.Unity.Editor.Tests
         }
 
         [Test]
-        public void StateChanged_ToInactive_KeepsNothingScheduled()
+        public void StateChanged_ToInactive_SchedulesTheRequest()
         {
             _backgroundScheduler.Initialize();
 
             _application.SetState(ApplicationState.Inactive);
+
+            Assert.That(_scheduler.Scheduled.ContainsKey(Id), Is.True);
+        }
+
+        [Test]
+        public void StateChanged_InactiveToBackground_SchedulesOnce()
+        {
+            _backgroundScheduler.Initialize();
+            _application.SetState(ApplicationState.Inactive);
+            _scheduler.CancelAll();
+
+            _application.SetState(ApplicationState.Background);
 
             Assert.That(_scheduler.Scheduled, Is.Empty);
         }
