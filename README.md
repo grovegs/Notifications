@@ -85,7 +85,7 @@ using GroveGames.Notifications.Unity;
 builder.AddNotifications();
 ```
 
-With [GroveGames.Platform](https://github.com/grovegs/Platform) installed as well, `AddBackgroundNotification<T>()` registers a notification that is scheduled when the app goes to the background and cancelled when it comes back. `T` implements `IBackgroundNotification`: its channel, its id, and `TryGetRequest`, which builds the request from game state or returns `false` when there is nothing to schedule. At startup the channel is registered and a notification left over from the last session is cancelled.
+With [GroveGames.Platform](https://github.com/grovegs/Platform) installed as well, `AddBackgroundNotification<T>()` registers a notification that is scheduled when the app goes to the background and cancelled when it comes back. `T` implements `IBackgroundNotification`: its channel, its id, and `TryGetRequest`, which builds the request from game state or returns `false` when there is nothing to schedule. At startup the channel is registered and a notification left over from the last session is cancelled, including one already shown in the notification tray on Android.
 
 ```csharp
 public sealed class EnergyFullNotification : IBackgroundNotification

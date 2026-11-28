@@ -1,4 +1,5 @@
 using System;
+using GroveGames.DependencyInjection;
 using GroveGames.Notifications.Testing;
 using GroveGames.Platform;
 using GroveGames.Platform.Testing;
@@ -76,6 +77,39 @@ namespace GroveGames.Notifications.Unity.Editor.Tests
         }
 
         [Test]
+        public void StateChanged_BackFromBackgroundToInactive_Cancels()
+        {
+            _backgroundScheduler.Initialize();
+            _application.SetState(ApplicationState.Background);
+
+            _application.SetState(ApplicationState.Inactive);
+
+            Assert.That(_scheduler.Scheduled, Is.Empty);
+        }
+
+        [Test]
+        public void AddBackgroundNotification_ContainerInitialized_SchedulesOnBackgroundUntilDisposed()
+        {
+            var builder = new ContainerBuilder();
+            builder.AddSingleton<IApplication>(_application);
+            builder.AddSingleton<INotificationScheduler>(_scheduler);
+            builder.AddSingleton<INotificationChannelRegistry>(_channels);
+            builder.AddBackgroundNotification<FakeBackgroundNotification>();
+            var container = builder.Build();
+            container.InitializeAsync().GetAwaiter().GetResult();
+
+            _application.SetState(ApplicationState.Background);
+            var isScheduled = _scheduler.Scheduled.ContainsKey(Id);
+            _application.SetState(ApplicationState.Active);
+            container.Dispose();
+            _application.SetState(ApplicationState.Background);
+
+            Assert.That(isScheduled, Is.True);
+            Assert.That(_channels.ChannelIds, Is.EqualTo(new[] { "test" }));
+            Assert.That(_scheduler.Scheduled, Is.Empty);
+        }
+
+        [Test]
         public void StateChanged_ToInactive_KeepsNothingScheduled()
         {
             _backgroundScheduler.Initialize();
@@ -96,7 +130,7 @@ namespace GroveGames.Notifications.Unity.Editor.Tests
             Assert.That(_scheduler.Scheduled, Is.Empty);
         }
 
-        private sealed class FakeBackgroundNotification : IBackgroundNotification
+        public sealed class FakeBackgroundNotification : IBackgroundNotification
         {
             public NotificationChannel Channel => new("test", "Test", "Test channel", NotificationImportance.Default);
             public NotificationId Id => new(BackgroundNotificationSchedulerTests.Id);

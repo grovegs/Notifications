@@ -35,7 +35,7 @@
         },
         {
             "name": "com.grovegames.platform",
-            "expression": "0.1.0",
+            "expression": "0.2.0",
             "define": "GROVEGAMES_PLATFORM"
         }
     ],
