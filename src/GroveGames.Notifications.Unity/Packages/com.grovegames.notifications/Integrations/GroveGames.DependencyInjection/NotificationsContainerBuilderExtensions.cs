@@ -32,5 +32,12 @@ namespace GroveGames.Notifications.Unity
 #endif
             return builder;
         }
+
+        public static IContainerBuilder AddBackgroundNotification<T>(this IContainerBuilder builder) where T : class, IBackgroundNotification
+        {
+            builder.AddSingleton<T>();
+            builder.AddSingleton(resolver => new BackgroundNotificationScheduler<T>(resolver.Resolve<T>(), resolver.Resolve<INotificationScheduler>(), resolver.Resolve<INotificationChannelRegistry>()));
+            return builder;
+        }
     }
 }

@@ -1,0 +1,35 @@
+{
+    "name": "GroveGames.Notifications.Unity.DependencyInjection.Editor.Tests",
+    "rootNamespace": "GroveGames.Notifications.Unity.Editor.Tests",
+    "references": [
+        "GroveGames.Notifications.Unity",
+        "GroveGames.Notifications.Unity.Testing",
+        "GroveGames.Notifications.Unity.DependencyInjection",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "GroveGames.Notifications.dll",
+        "GroveGames.DependencyInjection.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "GROVEGAMES_DEPENDENCYINJECTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.grovegames.dependencyinjection",
+            "expression": "0.6.0",
+            "define": "GROVEGAMES_DEPENDENCYINJECTION"
+        }
+    ],
+    "noEngineReferences": false
+}
