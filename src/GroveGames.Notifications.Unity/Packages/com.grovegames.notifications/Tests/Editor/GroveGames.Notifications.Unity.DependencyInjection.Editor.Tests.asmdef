@@ -5,7 +5,6 @@
         "GroveGames.Notifications.Unity",
         "GroveGames.Notifications.Unity.Testing",
         "GroveGames.Notifications.Unity.DependencyInjection",
-        "GroveGames.Platform.Unity.Testing",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
@@ -18,25 +17,18 @@
     "precompiledReferences": [
         "nunit.framework.dll",
         "GroveGames.Notifications.dll",
-        "GroveGames.Platform.dll",
         "GroveGames.DependencyInjection.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [
         "UNITY_INCLUDE_TESTS",
-        "GROVEGAMES_DEPENDENCYINJECTION",
-        "GROVEGAMES_PLATFORM"
+        "GROVEGAMES_DEPENDENCYINJECTION"
     ],
     "versionDefines": [
         {
             "name": "com.grovegames.dependencyinjection",
             "expression": "0.6.0",
             "define": "GROVEGAMES_DEPENDENCYINJECTION"
-        },
-        {
-            "name": "com.grovegames.platform",
-            "expression": "0.2.0",
-            "define": "GROVEGAMES_PLATFORM"
         }
     ],
     "noEngineReferences": false

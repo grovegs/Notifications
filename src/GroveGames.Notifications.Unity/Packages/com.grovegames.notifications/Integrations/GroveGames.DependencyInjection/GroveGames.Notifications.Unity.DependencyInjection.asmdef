@@ -21,11 +21,6 @@
             "name": "com.grovegames.dependencyinjection",
             "expression": "0.6.0",
             "define": "GROVEGAMES_DEPENDENCYINJECTION"
-        },
-        {
-            "name": "com.grovegames.platform",
-            "expression": "0.1.0",
-            "define": "GROVEGAMES_PLATFORM"
         }
     ],
     "noEngineReferences": false

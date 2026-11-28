@@ -1,7 +1,4 @@
 using GroveGames.DependencyInjection;
-#if GROVEGAMES_PLATFORM
-using GroveGames.Platform;
-#endif
 #if GROVEGAMES_DEVELOPERTOOLS
 using GroveGames.DeveloperTools.Unity;
 using GroveGames.Notifications.Unity.DeveloperTools;
@@ -35,14 +32,12 @@ namespace GroveGames.Notifications.Unity
 #endif
             return builder;
         }
-#if GROVEGAMES_PLATFORM
 
         public static IContainerBuilder AddBackgroundNotification<T>(this IContainerBuilder builder) where T : class, IBackgroundNotification
         {
             builder.AddSingleton<T>();
-            builder.AddSingleton(resolver => new BackgroundNotificationScheduler<T>(resolver.Resolve<T>(), resolver.Resolve<IApplication>(), resolver.Resolve<INotificationScheduler>(), resolver.Resolve<INotificationChannelRegistry>()));
+            builder.AddSingleton(resolver => new BackgroundNotificationScheduler<T>(resolver.Resolve<T>(), resolver.Resolve<INotificationScheduler>(), resolver.Resolve<INotificationChannelRegistry>()));
             return builder;
         }
-#endif
     }
 }

@@ -1,4 +1,3 @@
-#if GROVEGAMES_PLATFORM
 namespace GroveGames.Notifications.Unity
 {
     public interface IBackgroundNotification
@@ -9,4 +8,3 @@ namespace GroveGames.Notifications.Unity
         bool TryGetRequest(out NotificationRequest request);
     }
 }
-#endif

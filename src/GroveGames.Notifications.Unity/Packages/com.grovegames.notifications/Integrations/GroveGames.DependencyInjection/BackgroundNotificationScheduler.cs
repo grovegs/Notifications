@@ -1,56 +1,48 @@
-#if GROVEGAMES_PLATFORM
 using System;
 using GroveGames.DependencyInjection;
-using GroveGames.Platform;
+using UnityEngine;
 
 namespace GroveGames.Notifications.Unity
 {
     internal sealed class BackgroundNotificationScheduler<T> : IInitializable, IDisposable where T : IBackgroundNotification
     {
         private readonly T _notification;
-        private readonly IApplication _application;
         private readonly INotificationScheduler _scheduler;
         private readonly INotificationChannelRegistry _channels;
-        private readonly Action<ApplicationStateChangedEvent> _stateChangedHandler;
+        private readonly Action<bool> _focusChangedHandler;
 
-        public BackgroundNotificationScheduler(T notification, IApplication application, INotificationScheduler scheduler, INotificationChannelRegistry channels)
+        public BackgroundNotificationScheduler(T notification, INotificationScheduler scheduler, INotificationChannelRegistry channels)
         {
             _notification = notification;
-            _application = application;
             _scheduler = scheduler;
             _channels = channels;
-            _stateChangedHandler = HandleStateChanged;
+            _focusChangedHandler = HandleFocusChanged;
         }
 
         public void Initialize()
         {
             _channels.Register(_notification.Channel);
             _scheduler.Cancel(_notification.Id);
-            _application.StateChanged += _stateChangedHandler;
+            Application.focusChanged += _focusChangedHandler;
         }
 
         public void Dispose()
         {
-            _application.StateChanged -= _stateChangedHandler;
+            Application.focusChanged -= _focusChangedHandler;
         }
 
-        private void HandleStateChanged(ApplicationStateChangedEvent change)
+        internal void HandleFocusChanged(bool hasFocus)
         {
-            if (change.Previous == ApplicationState.Active)
+            if (hasFocus)
             {
-                if (_notification.TryGetRequest(out var request))
-                {
-                    _scheduler.Schedule(request);
-                }
-
+                _scheduler.Cancel(_notification.Id);
                 return;
             }
 
-            if (change.Current == ApplicationState.Active)
+            if (_notification.TryGetRequest(out var request))
             {
-                _scheduler.Cancel(_notification.Id);
+                _scheduler.Schedule(request);
             }
         }
     }
 }
-#endif
