@@ -11,15 +11,9 @@ namespace GroveGames.Notifications.Unity
         {
             get
             {
-                if (_request != null)
+                if (_request is { IsFinished: false })
                 {
-                    if (!_request.IsFinished)
-                    {
-                        return NotificationPermissionStatus.Pending;
-                    }
-
-                    _request.Dispose();
-                    _request = null;
+                    return NotificationPermissionStatus.Pending;
                 }
 
                 return iOSNotificationCenter.GetNotificationSettings().AuthorizationStatus switch
@@ -36,7 +30,13 @@ namespace GroveGames.Notifications.Unity
         {
             if (_request != null)
             {
-                return;
+                if (!_request.IsFinished)
+                {
+                    return;
+                }
+
+                _request.Dispose();
+                _request = null;
             }
 
             if (iOSNotificationCenter.GetNotificationSettings().AuthorizationStatus == AuthorizationStatus.Authorized)
