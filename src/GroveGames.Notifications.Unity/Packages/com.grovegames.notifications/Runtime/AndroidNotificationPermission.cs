@@ -16,8 +16,6 @@ namespace GroveGames.Notifications.Unity
                     return NotificationPermissionStatus.Pending;
                 }
 
-                _request = null;
-
                 return AndroidNotificationCenter.UserPermissionToPost switch
                 {
                     PermissionStatus.Allowed => NotificationPermissionStatus.Granted,
@@ -31,7 +29,7 @@ namespace GroveGames.Notifications.Unity
 
         public void Request()
         {
-            if (_request != null)
+            if (_request is { Status: PermissionStatus.RequestPending })
             {
                 return;
             }
