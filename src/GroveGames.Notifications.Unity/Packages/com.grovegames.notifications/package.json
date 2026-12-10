@@ -3,7 +3,7 @@
   "version": "0.7.1",
   "displayName": "GroveGames.Notifications",
   "description": "Local notifications for mobile games: scheduling, permission, channels and the launch payload, for .NET and Unity",
-  "unity": "2022.3",
+  "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Notifications",
   "changelogUrl": "https://github.com/grovegs/Notifications/releases",
   "licensesUrl": "https://github.com/grovegs/Notifications/blob/main/LICENSE",
@@ -17,6 +17,6 @@
     "url": "https://github.com/grovegs"
   },
   "dependencies": {
-    "com.unity.mobile.notifications": "2.4.3"
+    "com.unity.mobile.notifications": "2.5.0"
   }
 }
