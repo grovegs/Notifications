@@ -1,11 +1,11 @@
 # GroveGames.Notifications
 
+Local notifications for mobile games in C#, for Unity and .NET: scheduling, permission, channels and the launch payload.
+
 [![Build Status](https://github.com/grovegs/Notifications/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Notifications/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Notifications/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Notifications/actions/workflows/checks.yml)
 [![NuGet](https://img.shields.io/nuget/v/GroveGames.Notifications)](https://www.nuget.org/packages/GroveGames.Notifications)
 [![Latest Release](https://img.shields.io/github/v/release/grovegs/Notifications)](https://github.com/grovegs/Notifications/releases/latest)
-
-Local notifications for mobile games: scheduling, permission, channels and the launch payload, for .NET and Unity
 
 ## Features
 
@@ -58,20 +58,20 @@ var payload = launchSource.ConsumeLaunchPayload();
 ### Installation
 
 1. Install the core package via [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity):
-   - Open Window > NuGet > Manage NuGet Packages
-   - Search for `GroveGames.Notifications` and install
+    - Open Window > NuGet > Manage NuGet Packages
+    - Search for `GroveGames.Notifications` and install
 
 2. Add the Unity package via Git URL:
-   - Open Package Manager (Window > Package Manager)
-   - Click "+" > "Add package from git URL"
-   - Enter: `https://github.com/grovegs/Notifications.git?path=src/GroveGames.Notifications.Unity/Packages/com.grovegames.notifications`
+    - Open Package Manager (Window > Package Manager)
+    - Click "+" > "Add package from git URL"
+    - Enter: `https://github.com/grovegs/Notifications.git?path=src/GroveGames.Notifications.Unity/Packages/com.grovegames.notifications`
 
 3. Create a `csc.rsp` file in your `Assets/` directory with the following content to enable C# 10 features:
 
-   ```text
-   -langversion:10
-   -nullable:enable
-   ```
+    ```text
+    -langversion:10
+    -nullable:enable
+    ```
 
 ### Usage
 
