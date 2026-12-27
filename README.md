@@ -75,15 +75,15 @@ var payload = launchSource.ConsumeLaunchPayload();
 
 ### Usage
 
-With [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection) installed, `AddNotifications()` registers the scheduler, the permission and the channel registry for the current platform. On a platform other than the Editor, Android and iOS it registers `NullNotificationScheduler`, `NullNotificationChannelRegistry` and `NullNotificationPermission`, which schedule nothing and report `DeniedPermanently`, so the same installer works on every platform. Register the `INotificationLaunchSource` implementation yourself:
-
-With [GroveGames.DeveloperTools](https://github.com/grovegs/DeveloperTools) installed and `GROVEGAMES_DEVELOPERTOOLS` defined, `AddNotifications()` also registers the Notifications options: a delay and "Schedule Test", "Request Permission" and "Cancel All" actions. The test uses its own "developer-tools" channel.
+With [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection) installed, `AddNotifications()` registers the scheduler, the permission and the channel registry for the current platform. On a platform other than the Editor, Android and iOS it registers `NullNotificationScheduler`, `NullNotificationChannelRegistry` and `NullNotificationPermission`, which schedule nothing and report `DeniedPermanently`, so the same installer works on every platform. It does not register an `INotificationLaunchSource`; when the game reads the notification it was opened from, register `AndroidNotificationLaunchSource`, `IosNotificationLaunchSource` or `EditorNotificationLaunchSource` yourself. Each exists only on its own platform.
 
 ```csharp
 using GroveGames.Notifications.Unity;
 
 builder.AddNotifications();
 ```
+
+With [GroveGames.DeveloperTools](https://github.com/grovegs/DeveloperTools) installed and `GROVEGAMES_DEVELOPERTOOLS` defined, `AddNotifications()` also registers the Notifications options: a delay and "Schedule Test", "Request Permission" and "Cancel All" actions. The test uses its own "developer-tools" channel.
 
 `AddBackgroundNotification<T>()` registers a notification that is scheduled when the app loses focus, such as going to the background or showing the app switcher, and cancelled when it gets focus back. `T` implements `IBackgroundNotification`: its channel, its id, and `TryGetRequest`, which builds the request from game state or returns `false` when there is nothing to schedule. At startup the channel is registered and a notification left over from the last session is cancelled, including one already shown in the notification tray on Android.
 
