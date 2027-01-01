@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Notifications;
+namespace GroveGames.Notifications;
 
 public sealed class NullNotificationScheduler : INotificationScheduler
 {

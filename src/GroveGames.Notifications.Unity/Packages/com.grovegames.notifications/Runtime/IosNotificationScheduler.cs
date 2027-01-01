@@ -1,4 +1,4 @@
-﻿#if UNITY_IOS
+#if UNITY_IOS
 using Unity.Notifications.iOS;
 
 namespace GroveGames.Notifications.Unity

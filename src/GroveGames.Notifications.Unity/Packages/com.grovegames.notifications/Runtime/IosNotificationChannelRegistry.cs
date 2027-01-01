@@ -1,4 +1,4 @@
-﻿#if UNITY_IOS
+#if UNITY_IOS
 namespace GroveGames.Notifications.Unity
 {
     public sealed class IosNotificationChannelRegistry : INotificationChannelRegistry

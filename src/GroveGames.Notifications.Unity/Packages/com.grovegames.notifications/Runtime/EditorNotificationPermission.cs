@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 namespace GroveGames.Notifications.Unity
 {
     public sealed class EditorNotificationPermission : INotificationPermission
