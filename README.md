@@ -124,10 +124,10 @@ builder.AddBackgroundNotification<EnergyFullNotification>();
 ### Commands
 
 ```bash
-dotnet build                        # Build all projects
-dotnet format                       # Format code
-dotnet test                         # Run tests
-dotnet pack -c Release              # Create NuGet packages
+dotnet build           # Build all projects
+dotnet format          # Format code
+dotnet test            # Run tests
+dotnet pack -c Release # Create NuGet packages
 ```
 
 ### Requirements

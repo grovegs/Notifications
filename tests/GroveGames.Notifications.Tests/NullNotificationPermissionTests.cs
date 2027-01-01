@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Notifications.Tests;
+namespace GroveGames.Notifications.Tests;
 
 public sealed class NullNotificationPermissionTests
 {

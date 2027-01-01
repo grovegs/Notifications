@@ -1,4 +1,4 @@
-﻿#if UNITY_ANDROID
+#if UNITY_ANDROID
 using Unity.Notifications.Android;
 
 namespace GroveGames.Notifications.Unity
