@@ -26,7 +26,7 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Local notifications for mobile games: schedule them, ask for permission, and know which one opened the app. C# for Unity and .NET.</Description>
+    <Description>Local notifications for mobile games: schedule them, ask for permission, and know which one opened the app. C# for Unity, with an engine-free .NET core.</Description>
     <PackageTags>local-notifications;notifications;mobile;unity;gamedev</PackageTags>
   </PropertyGroup>
 
