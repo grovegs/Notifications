@@ -2,7 +2,7 @@
   "name": "com.grovegames.notifications",
   "version": "0.8.0",
   "displayName": "GroveGames.Notifications",
-  "description": "Local notifications for mobile games in C#, for Unity and .NET: scheduling, permission, channels and the launch payload.",
+  "description": "Local notifications for mobile games: schedule them, ask for permission, and know which one opened the app. C# for Unity and .NET.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Notifications",
   "changelogUrl": "https://github.com/grovegs/Notifications/releases",

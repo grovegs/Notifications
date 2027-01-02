@@ -26,7 +26,7 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Local notifications for mobile games in C#, for Unity and .NET: scheduling, permission, channels and the launch payload.</Description>
+    <Description>Local notifications for mobile games: schedule them, ask for permission, and know which one opened the app. C# for Unity and .NET.</Description>
     <PackageTags>local-notifications;notifications;mobile;unity;gamedev</PackageTags>
   </PropertyGroup>
 
