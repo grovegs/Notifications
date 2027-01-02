@@ -1,6 +1,6 @@
 # GroveGames.Notifications
 
-Local notifications for mobile games in C#, for Unity and .NET: scheduling, permission, channels and the launch payload.
+Local notifications for mobile games: schedule them, ask for permission, and know which one opened the app. C# for Unity.
 
 [![Build Status](https://github.com/grovegs/Notifications/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Notifications/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Notifications/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Notifications/actions/workflows/checks.yml)
